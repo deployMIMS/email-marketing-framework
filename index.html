@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Email Marketing Framework — Nigeria Realtors | DeployMiMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1A1209;--bark:#3D2C18;--clay:#C9673A;--clay-l:#E8956D;--clay-d:#9B4A26;
+  --gold:#D4A843;--gold-l:#F0CC7A;--cream:#FAF6EE;--linen:#F0E9DC;--sand:#DDD0BB;
+  --sage:#7A9E7E;--white:#FFFFFF;
+  --ff-head:'Playfair Display',serif;--ff-body:'Outfit',sans-serif;
+  --r:16px;--shadow:0 4px 24px rgba(26,18,9,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--ff-body);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+
+/* ── HEADER ── */
+header{background:var(--bark);padding:20px 24px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.h-brand{font-family:var(--ff-head);font-size:1.1rem;color:var(--cream);letter-spacing:-.01em}
+.h-brand span{color:var(--clay-l)}
+.h-badge{background:var(--clay);color:#fff;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:100px}
+
+/* ── HERO ── */
+.hero{background:var(--bark);padding:48px 24px 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(201,103,58,.18) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 20% 80%,rgba(212,168,67,.1) 0%,transparent 55%);pointer-events:none}
+.hero-tag{display:inline-block;border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:5px 16px;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--clay-l);margin-bottom:20px}
+.hero h1{font-family:var(--ff-head);font-size:clamp(2rem,6vw,3.2rem);font-weight:700;color:var(--cream);line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.hero h1 em{color:var(--clay-l);font-style:italic}
+.hero p{font-size:1rem;color:rgba(250,246,238,.7);font-weight:300;max-width:540px;margin:0 auto 32px;line-height:1.8}
+.hero-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:20px}
+.meta-item{display:flex;align-items:center;gap:8px;font-size:.82rem;color:rgba(250,246,238,.6)}
+.meta-dot{width:6px;height:6px;border-radius:50%;background:var(--clay)}
+
+/* ── PROGRESS NAV ── */
+.progress-bar{background:var(--linen);border-bottom:1px solid var(--sand);padding:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.progress-bar::-webkit-scrollbar{display:none}
+.progress-inner{display:flex;min-width:max-content}
+.prog-step{padding:14px 20px;font-size:.78rem;font-weight:500;color:var(--bark);opacity:.5;cursor:pointer;border-bottom:2px solid transparent;transition:all .25s;white-space:nowrap;display:flex;align-items:center;gap:8px;border:none;background:transparent}
+.prog-step .step-num{width:20px;height:20px;border-radius:50%;background:var(--sand);display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:700;flex-shrink:0;transition:all .25s}
+.prog-step.active{opacity:1;border-bottom-color:var(--clay);color:var(--clay)}
+.prog-step.active .step-num{background:var(--clay);color:#fff}
+.prog-step.done{opacity:.7}
+.prog-step.done .step-num{background:var(--sage);color:#fff}
+
+/* ── MAIN LAYOUT ── */
+main{max-width:800px;margin:0 auto;padding:32px 20px 80px}
+
+/* ── MODULE PANEL ── */
+.module{display:none;animation:fadeIn .4s ease}
+.module.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── SECTION BLOCKS ── */
+.mod-header{margin-bottom:32px}
+.mod-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:8px}
+.mod-title{font-family:var(--ff-head);font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700;color:var(--bark);line-height:1.2;letter-spacing:-.01em;margin-bottom:10px}
+.mod-intro{font-size:.97rem;color:#5C4A36;font-weight:300;line-height:1.8}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.ci-clay{background:rgba(201,103,58,.12)}
+.ci-gold{background:rgba(212,168,67,.14)}
+.ci-sage{background:rgba(122,158,126,.14)}
+.ci-bark{background:rgba(61,44,24,.08)}
+.card-head-text h3{font-size:1rem;font-weight:600;color:var(--bark);margin-bottom:3px}
+.card-head-text p{font-size:.83rem;color:#7A6555}
+.card p{font-size:.9rem;color:#5C4A36;line-height:1.75}
+.card p+p{margin-top:10px}
+
+/* ── EMAIL PREVIEW ── */
+.email-preview{background:var(--linen);border:1px solid var(--sand);border-radius:var(--r);overflow:hidden;margin-bottom:20px}
+.email-chrome{background:var(--sand);padding:10px 16px;display:flex;align-items:center;gap:8px}
+.chrome-dot{width:10px;height:10px;border-radius:50%}
+.chrome-dot:nth-child(1){background:#E74C3C}
+.chrome-dot:nth-child(2){background:#F39C12}
+.chrome-dot:nth-child(3){background:#2ECC71}
+.chrome-label{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--bark);opacity:.5;margin-left:6px}
+.email-fields{padding:16px 20px;border-bottom:1px solid var(--sand)}
+.email-field{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px;font-size:.82rem}
+.ef-label{font-weight:600;color:var(--clay);min-width:60px;flex-shrink:0}
+.ef-val{color:var(--bark)}
+.email-body{padding:20px}
+.email-subject{font-family:var(--ff-head);font-size:1.1rem;font-weight:600;color:var(--bark);margin-bottom:16px;line-height:1.4}
+.email-text{font-size:.88rem;color:#4A3728;line-height:1.8}
+.email-text p{margin-bottom:12px}
+.email-text .highlight{background:rgba(201,103,58,.1);border-left:3px solid var(--clay);padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;font-style:italic}
+.email-text .cta-pill{display:inline-block;background:var(--clay);color:#fff;padding:8px 20px;border-radius:100px;font-weight:600;font-size:.85rem;margin-top:6px}
+
+/* ── SCRIPT TOGGLE ── */
+.script-toggle{width:100%;background:var(--bark);color:var(--cream);border:none;border-radius:10px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:var(--ff-body);font-size:.9rem;font-weight:500;margin-bottom:8px;transition:background .2s}
+.script-toggle:hover{background:var(--clay-d)}
+.script-toggle .toggle-icon{transition:transform .3s;font-size:.85rem}
+.script-toggle.open .toggle-icon{transform:rotate(180deg)}
+.script-content{display:none;background:var(--linen);border:1px solid var(--sand);border-radius:0 0 10px 10px;padding:20px;margin-top:-8px;margin-bottom:16px}
+.script-content.open{display:block}
+
+/* ── CHECKLIST ── */
+.checklist{list-style:none;display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.cl-item{display:flex;align-items:flex-start;gap:12px;background:#fff;border:1px solid var(--sand);border-radius:10px;padding:14px 16px;cursor:pointer;transition:all .2s}
+.cl-item:hover{border-color:var(--clay-l)}
+.cl-item.checked{background:rgba(122,158,126,.08);border-color:var(--sage)}
+.cl-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--sand);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;font-size:.7rem}
+.cl-item.checked .cl-box{background:var(--sage);border-color:var(--sage);color:#fff}
+.cl-text{font-size:.88rem;color:var(--bark);line-height:1.6}
+.cl-item.checked .cl-text{text-decoration:line-through;opacity:.6}
+
+/* ── PHASE TIMELINE ── */
+.phase-strip{display:flex;flex-direction:column;gap:0}
+.phase{display:flex;gap:0;position:relative}
+.phase-line{display:flex;flex-direction:column;align-items:center;width:40px;flex-shrink:0}
+.phase-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#fff;flex-shrink:0;z-index:1}
+.pd-clay{background:var(--clay)}
+.pd-gold{background:var(--gold)}
+.pd-sage{background:var(--sage)}
+.pd-bark{background:var(--bark)}
+.phase-connector{width:2px;flex:1;background:var(--sand);min-height:20px}
+.phase-body{padding:4px 0 24px 16px;flex:1}
+.phase-body h4{font-size:.95rem;font-weight:600;color:var(--bark);margin-bottom:4px}
+.phase-body p{font-size:.85rem;color:#5C4A36;line-height:1.7}
+.phase-body .phase-tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 10px;border-radius:100px;margin-bottom:8px}
+.tag-clay{background:rgba(201,103,58,.12);color:var(--clay)}
+.tag-gold{background:rgba(212,168,67,.15);color:#A07820}
+.tag-sage{background:rgba(122,158,126,.15);color:#4A7A50}
+
+/* ── STAT GRID ── */
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px 0}
+@media(min-width:600px){.stat-row{grid-template-columns:repeat(4,1fr)}}
+.stat-box{background:#fff;border:1px solid var(--sand);border-radius:12px;padding:18px 14px;text-align:center}
+.stat-n{font-family:var(--ff-head);font-size:2rem;font-weight:700;color:var(--clay);line-height:1}
+.stat-l{font-size:.75rem;color:#7A6555;margin-top:4px;line-height:1.4}
+
+/* ── SUBJECT LINES ── */
+.subject-bank{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+.subject-item{background:#fff;border:1px solid var(--sand);border-radius:10px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:border-color .2s}
+.subject-item:hover{border-color:var(--clay-l)}
+.subject-text{font-size:.88rem;color:var(--bark);line-height:1.5}
+.copy-btn{background:var(--linen);border:1px solid var(--sand);border-radius:6px;padding:5px 10px;font-size:.72rem;font-weight:600;color:var(--bark-soft);cursor:pointer;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.copy-btn:hover{background:var(--clay);color:#fff;border-color:var(--clay)}
+.copy-btn.copied{background:var(--sage);color:#fff;border-color:var(--sage)}
+
+/* ── TIPS ── */
+.tip{background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.3);border-radius:12px;padding:16px 18px;display:flex;gap:12px;margin:16px 0}
+.tip-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px}
+.tip p{font-size:.85rem;color:var(--bark);line-height:1.65}
+.tip strong{color:var(--clay-d)}
+
+/* ── WARNING ── */
+.warn{background:rgba(201,103,58,.07);border:1px solid rgba(201,103,58,.25);border-radius:12px;padding:16px 18px;display:flex;gap:12px;margin:16px 0}
+.warn p{font-size:.85rem;color:var(--bark);line-height:1.65}
+
+/* ── NAV BUTTONS ── */
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--sand)}
+.nav-btn{padding:12px 24px;border-radius:100px;font-size:.88rem;font-weight:600;cursor:pointer;border:none;transition:all .25s;display:flex;align-items:center;gap:8px}
+.nb-prev{background:var(--linen);color:var(--bark)}
+.nb-prev:hover{background:var(--sand)}
+.nb-next{background:var(--clay);color:#fff}
+.nb-next:hover{background:var(--clay-d)}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.nav-progress{font-size:.8rem;color:#7A6555}
+
+/* ── FOOTER ── */
+footer{background:var(--bark);padding:28px 24px;text-align:center}
+footer p{font-size:.8rem;color:rgba(250,246,238,.5)}
+footer span{color:var(--clay-l)}
+
+/* ── PRINT / UTILS ── */
+.divider{border:none;border-top:1px solid var(--sand);margin:24px 0}
+.tag-pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 12px;border-radius:100px;background:rgba(201,103,58,.1);color:var(--clay);margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="h-brand">Deploy<span>M</span>i<span>MS</span></div>
+  <div class="h-badge">Realtor Edition</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Email Marketing Framework</div>
+  <h1>Turn Cold Contacts Into<br><em>Committed Buyers.</em></h1>
+  <p>A step-by-step email system built exclusively for Nigerian real estate professionals. No guesswork — just a proven structure that warms leads, builds trust, and closes deals.</p>
+  <div class="hero-meta">
+    <span class="meta-item"><span class="meta-dot"></span>6 Core Modules</span>
+    <span class="meta-item"><span class="meta-dot"></span>30+ Email Templates</span>
+    <span class="meta-item"><span class="meta-dot"></span>Nigeria Real Estate Context</span>
+    <span class="meta-item"><span class="meta-dot"></span>Mobile-Ready Scripts</span>
+  </div>
+</div>
+
+<!-- PROGRESS NAV -->
+<div class="progress-bar">
+  <div class="progress-inner">
+    <button class="prog-step active" onclick="goTo(0)"><span class="step-num">1</span> Foundation</button>
+    <button class="prog-step" onclick="goTo(1)"><span class="step-num">2</span> List Building</button>
+    <button class="prog-step" onclick="goTo(2)"><span class="step-num">3</span> Welcome Sequence</button>
+    <button class="prog-step" onclick="goTo(3)"><span class="step-num">4</span> Nurture System</span></button>
+    <button class="prog-step" onclick="goTo(4)"><span class="step-num">5</span> Closing Emails</button>
+    <button class="prog-step" onclick="goTo(5)"><span class="step-num">6</span> Metrics & Rhythm</button>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════
+  MODULE 1 — FOUNDATION
+══════════════════════════════ -->
+<div class="module active" id="mod-0">
+  <div class="mod-header">
+    <div class="mod-label">Module 01 — Foundation</div>
+    <h2 class="mod-title">Why Email Works for<br>Nigerian Realtors</h2>
+    <p class="mod-intro">Before you write a single email, you need to understand why this channel beats WhatsApp broadcast, Instagram DMs, and cold calling — and how to position yourself correctly from day one.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-n">4.2×</div><div class="stat-l">Higher ROI than social media ads</div></div>
+    <div class="stat-box"><div class="stat-n">72%</div><div class="stat-l">Nigerian professionals check email daily</div></div>
+    <div class="stat-box"><div class="stat-n">8×</div><div class="stat-l">More trust than a cold WhatsApp message</div></div>
+    <div class="stat-box"><div class="stat-n">₦45k</div><div class="stat-l">Your investment. One system. Infinite sends.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-clay">🏠</div>
+      <div class="card-head-text"><h3>The Nigerian Real Estate Email Problem</h3><p>Why most realtors fail at email</p></div>
+    </div>
+    <p>Nigerian realtors are among the most active property marketers in Africa — yet most send one-off broadcast messages with no system behind them. A contact hears from you once, gets excited, then goes cold because there was no follow-up sequence to keep them warm.</p>
+    <p>This framework fixes that. You get a repeatable system: the right message, to the right contact, at the right stage of their buying journey — sent automatically while you're on site visits or in client meetings.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-gold">🎯</div>
+      <div class="card-head-text"><h3>Your 3 Email Audiences</h3><p>Segment before you send — always</p></div>
+    </div>
+    <p><strong>Buyers:</strong> Looking to purchase — land, residential, commercial. They need trust, proof, and clarity on price and process.</p>
+    <p><strong>Investors:</strong> Want ROI data, yield comparisons, and market credibility. They respond to numbers, not emotion.</p>
+    <p><strong>Renters (future buyers):</strong> Not ready to buy today but will be in 12–24 months. Nurture them now; they convert later and refer heavily.</p>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">💡</span>
+    <p><strong>Nigeria Context:</strong> Lagos, Abuja, Port Harcourt and emerging markets (Ibeju-Lekki, Mowe, Lugbe) each have distinct buyer psychology. Your emails should reference local landmarks, price benchmarks, and infrastructure updates that matter to each market. Generic national emails underperform by 60%.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-sage">⚙️</div>
+      <div class="card-head-text"><h3>Tools You Need (Free to Start)</h3><p>Set this up before Module 2</p></div>
+    </div>
+    <ul class="checklist" id="tools-list">
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>MailerLite or Brevo (free tier)</strong> — Your email sending platform. Both work in Nigeria and have automation on free plans.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>Your Contact Intelligence Board CRM</strong> — Source of your contacts. Tag each as Buyer / Investor / Renter before importing.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>A professional email address</strong> — yourname@youragency.com or yourname@gmail.com (not a shared agency inbox).</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>A simple lead magnet</strong> — "Lagos Land Buying Guide 2025" or "Abuja Estate Price Comparison PDF" — something your audience would exchange their email for.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>Your headshot and agency logo</strong> — Real estate is trust-based. A face in the email footer increases open rates by up to 35%.</span></li>
+    </ul>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn nb-prev" disabled>← Back</button>
+    <span class="nav-progress">1 of 6</span>
+    <button class="nav-btn nb-next" onclick="goTo(1)">List Building →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  MODULE 2 — LIST BUILDING
+══════════════════════════════ -->
+<div class="module" id="mod-1">
+  <div class="mod-header">
+    <div class="mod-label">Module 02 — List Building</div>
+    <h2 class="mod-title">Build a List People<br>Actually Want to Be On</h2>
+    <p class="mod-intro">Your email list is your biggest business asset. Here's exactly how Nigerian realtors build a quality, permission-based list — fast.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-clay">📋</div>
+      <div class="card-head-text"><h3>The 5 List Sources That Work in Nigeria</h3><p>Where your subscribers actually come from</p></div>
+    </div>
+    <div class="phase-strip">
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-clay">1</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-clay">Highest Quality</div><h4>Open House & Site Visit Sign-ins</h4><p>Every site visit is a list-building opportunity. Have a simple sign-in sheet (physical or Google Form on your phone). Collect name, email, phone, and property interest. These contacts already have buying intent.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-gold">2</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-gold">High Quality</div><h4>WhatsApp → Email Bridge</h4><p>You already have 200+ contacts on WhatsApp. Broadcast a message: "I'm sending out a free [City] Property Market Update every month. Drop me your email to get on the list." Move them from WhatsApp to email — you own the email list, not WhatsApp.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-sage">3</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-sage">Good Quality</div><h4>Instagram & Facebook Bio Link</h4><p>Link your bio to a simple landing page offering a free PDF (Price Guide, Neighbourhood Comparison, Mortgage Calculator). Collect email, send the PDF automatically, add to your nurture sequence.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-clay">4</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-clay">Good Quality</div><h4>Referral Requests</h4><p>Ask every satisfied client: "Do you have a friend or family member who's looking to buy or rent? I'd love to send them our free Market Update." One referral per client is a 30–40% list growth source over time.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-bark">5</div></div>
+        <div class="phase-body"><div class="phase-tag tag-gold">Use Carefully</div><h4>Your Existing Database (Cold)</h4><p>If you have a list of contacts who haven't opted in formally (like past leads), send a single re-permission email: "I'd like to keep sending you updates — click here to stay on my list." Only continue emailing those who confirm. This protects your sender reputation.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-gold">📄</div>
+      <div class="card-head-text"><h3>Best Lead Magnets for Nigerian Realtors</h3><p>Give something worth the email address</p></div>
+    </div>
+    <div class="subject-bank">
+      <div class="subject-item"><span class="subject-text">🏙️ "Lagos Island vs Mainland: 2025 Price Comparison Guide"</span><button class="copy-btn" onclick="copyText(this,'Lagos Island vs Mainland: 2025 Price Comparison Guide')">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">🏗️ "Ibeju-Lekki Land Buying Checklist: 12 Things to Verify Before You Pay"</span><button class="copy-btn" onclick="copyText(this,'Ibeju-Lekki Land Buying Checklist: 12 Things to Verify Before You Pay')">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">📊 "Abuja District ROI Report: Where Smart Investors Are Buying in 2025"</span><button class="copy-btn" onclick="copyText(this,'Abuja District ROI Report: Where Smart Investors Are Buying in 2025')">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">🔑 "First-Time Buyer in Nigeria? Here's Exactly How the Process Works"</span><button class="copy-btn" onclick="copyText(this,'First-Time Buyer in Nigeria? Here\'s Exactly How the Process Works')">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">📈 "Port Harcourt GRA Rental Yield Calculator (Free Spreadsheet)"</span><button class="copy-btn" onclick="copyText(this,'Port Harcourt GRA Rental Yield Calculator (Free Spreadsheet)')">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <span class="tip-icon">⚠️</span>
+    <p><strong>Never buy an email list.</strong> Purchased lists in Nigeria have terrible engagement rates and will damage your sender reputation — meaning your future emails land in spam for everyone, including genuine leads. Build slow, build clean, build yours.</p>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn nb-prev" onclick="goTo(0)">← Foundation</button>
+    <span class="nav-progress">2 of 6</span>
+    <button class="nav-btn nb-next" onclick="goTo(2)">Welcome Sequence →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  MODULE 3 — WELCOME SEQUENCE
+══════════════════════════════ -->
+<div class="module" id="mod-2">
+  <div class="mod-header">
+    <div class="mod-label">Module 03 — Welcome Sequence</div>
+    <h2 class="mod-title">The First 5 Emails<br>That Build Real Trust</h2>
+    <p class="mod-intro">The moment someone joins your list is the highest-engagement window you'll ever have. These 5 emails run automatically over 10 days and do more relationship-building than 6 months of random broadcasting.</p>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">📬</span>
+    <p><strong>Sequence rule:</strong> Set these up once in your email tool as an automation. They trigger the moment someone subscribes. You write them once — they run forever.</p>
+  </div>
+
+  <!-- EMAIL 1 -->
+  <div class="tag-pill">Email 1 — Send Immediately</div>
+  <div class="email-preview">
+    <div class="email-chrome"><span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-label">Welcome Email</span></div>
+    <div class="email-fields">
+      <div class="email-field"><span class="ef-label">Subject:</span><span class="ef-val">Here's your [Free Resource] + a quick word from me 🏠</span></div>
+      <div class="email-field"><span class="ef-label">Timing:</span><span class="ef-val">Immediately on signup</span></div>
+      <div class="email-field"><span class="ef-label">Goal:</span><span class="ef-val">Deliver value, introduce yourself, set expectations</span></div>
+    </div>
+    <div class="email-body">
+      <div class="email-subject">Here's your [Free Resource] — and a quick word from me</div>
+      <div class="email-text">
+        <p>Hi [First Name],</p>
+        <p>Your [free resource name] is attached / linked below. ↓</p>
+        <p><strong>→ [DOWNLOAD LINK or ATTACHMENT]</strong></p>
+        <div class="highlight">Take 10 minutes with it. Page [X] has the most important insight for anyone looking at [their area of interest].</div>
+        <p>I'm [Your Name], a realtor based in [City]. I work with buyers, investors, and families across [areas you cover] — helping them find the right property without the stress, delays, or horror stories you've probably heard.</p>
+        <p>Over the next few weeks, I'll be sharing practical market updates, neighbourhood breakdowns, and honest advice that I'd give a friend. No spam. No desperate "BUY NOW" emails. Just useful stuff.</p>
+        <p>One question while I have you: <strong>Are you currently looking to buy, invest, or just staying informed for now?</strong> Reply and let me know — I read every response personally and it helps me send you more relevant updates.</p>
+        <p>Speak soon,<br>[Your Name]<br>[Agency] · [Phone] · [City]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL 2 -->
+  <div class="tag-pill">Email 2 — Day 3</div>
+  <button class="script-toggle" onclick="toggleScript(this)">
+    📧 "Your first property question answered" — Day 3 Email <span class="toggle-icon">▼</span>
+  </button>
+  <div class="script-content">
+    <div class="email-field" style="margin-bottom:10px"><span class="ef-label">Subject:</span><span class="ef-val">The question I get asked most by buyers in [City]</span></div>
+    <div class="email-text">
+      <p>Hi [First Name],</p>
+      <p>The question I get asked most is: <em>"How do I know if a property is actually legitimate before I pay?"</em></p>
+      <p>In Nigeria, this matters more than almost anywhere else. So here are the 4 documents you must verify before any transaction:</p>
+      <p><strong>1. Certificate of Occupancy (C of O)</strong> — The gold standard. Ask to see the original, not a photocopy. Verify it at the relevant State Land Bureau.</p>
+      <p><strong>2. Survey Plan</strong> — Must be signed by a licensed surveyor. Check that the beacon numbers match the physical plot.</p>
+      <p><strong>3. Deed of Assignment / Sales Agreement</strong> — Drafted by a lawyer. Never sign a handwritten agreement.</p>
+      <p><strong>4. Governor's Consent (for resale properties)</strong> — If the property has changed hands before, this must exist.</p>
+      <div class="highlight">If any of these are missing or the seller is evasive about producing them, walk away — regardless of how good the deal looks.</div>
+      <p>I do this verification for every property I list. If you ever want me to review a property you're considering — even if it's not through me — feel free to reach out.</p>
+      <p>More soon,<br>[Your Name]</p>
+    </div>
+  </div>
+
+  <!-- EMAIL 3 -->
+  <div class="tag-pill">Email 3 — Day 5</div>
+  <button class="script-toggle" onclick="toggleScript(this)">
+    📧 "What ₦[X]m gets you in [City] right now" — Day 5 Email <span class="toggle-icon">▼</span>
+  </button>
+  <div class="script-content">
+    <div class="email-field" style="margin-bottom:10px"><span class="ef-label">Subject:</span><span class="ef-val">What ₦30m gets you in Lagos right now (it depends on where)</span></div>
+    <div class="email-text">
+      <p>Hi [First Name],</p>
+      <p>The same ₦30 million budget gets you very different things depending on where in Lagos you're looking. Here's a real comparison from my current listings:</p>
+      <p><strong>Ibeju-Lekki:</strong> 600sqm bare land, dry terrain, 3km from Lekki Free Trade Zone. Good for long-term land banking.</p>
+      <p><strong>Ajah / Sangotedo:</strong> 3-bedroom detached bungalow, estate setting, 24hr security. Ready to move in.</p>
+      <p><strong>Gbagada:</strong> 2-bedroom flat in a well-maintained block, close to Third Mainland Bridge. Rental yield of approx 8–10% p.a.</p>
+      <p>Which of these resonates most with what you're trying to achieve?</p>
+      <p>Reply "land", "home", or "investment" and I'll send you a more detailed breakdown with current pricing and availability.</p>
+      <p>Warmly,<br>[Your Name]</p>
+    </div>
+  </div>
+
+  <!-- EMAIL 4 -->
+  <div class="tag-pill">Email 4 — Day 8</div>
+  <button class="script-toggle" onclick="toggleScript(this)">
+    📧 "A client story (with their permission)" — Day 8 Email <span class="toggle-icon">▼</span>
+  </button>
+  <div class="script-content">
+    <div class="email-field" style="margin-bottom:10px"><span class="ef-label">Subject:</span><span class="ef-val">How [Client First Name] went from "just looking" to signing in 6 weeks</span></div>
+    <div class="email-text">
+      <p>Hi [First Name],</p>
+      <p>Last year, a client — I'll call her Funke — came to me after 8 months of searching on PropertyPro and getting nowhere. She'd been shown 14 properties, none of them matched the listing photos, and she'd nearly wired money to a fraudulent agent.</p>
+      <p>When she found me, she was skeptical. Understandably.</p>
+      <p>Here's what we did differently: I started by understanding her non-negotiables (security, 20-minute commute to Victoria Island, a garden for her kids). I didn't show her a single property for two weeks while I found ones that actually matched. Then we viewed 3 in one day. She chose the second one.</p>
+      <div class="highlight">She moved in 6 weeks after our first conversation. She's since referred two friends.</div>
+      <p>The process doesn't have to be exhausting. It just needs the right guide.</p>
+      <p>If you're at the "just looking" stage right now — that's exactly where I like to start. No pressure.</p>
+      <p>[Your Name]</p>
+    </div>
+  </div>
+
+  <!-- EMAIL 5 -->
+  <div class="tag-pill">Email 5 — Day 10</div>
+  <button class="script-toggle" onclick="toggleScript(this)">
+    📧 "How I can help you from here" — Day 10 Email <span class="toggle-icon">▼</span>
+  </button>
+  <div class="script-content">
+    <div class="email-field" style="margin-bottom:10px"><span class="ef-label">Subject:</span><span class="ef-val">What happens next (and how I can help)</span></div>
+    <div class="email-text">
+      <p>Hi [First Name],</p>
+      <p>You've been on my list for about 10 days now. I hope the information has been genuinely useful — not just noise in your inbox.</p>
+      <p>Here's how I can help you from here, depending on where you are:</p>
+      <p><strong>If you're actively looking to buy or invest:</strong> Book a free 20-minute call. I'll ask you the right questions and save you months of frustration. → [Calendar link or "Reply to book"]</p>
+      <p><strong>If you're 6–12 months away from buying:</strong> Stay on the list. I send market updates, new listings, and practical guides every 2 weeks. You'll be the most informed buyer in the room when you're ready.</p>
+      <p><strong>If you know someone who's looking right now:</strong> Forward this email to them. I'll treat any referral with the same care I've tried to show you.</p>
+      <p>Whatever stage you're at — I'm glad you're here.</p>
+      <p>Here's to finding the right one,<br>[Your Name]<br>[Phone / WhatsApp]</p>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn nb-prev" onclick="goTo(1)">← List Building</button>
+    <span class="nav-progress">3 of 6</span>
+    <button class="nav-btn nb-next" onclick="goTo(3)">Nurture System →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  MODULE 4 — NURTURE
+══════════════════════════════ -->
+<div class="module" id="mod-3">
+  <div class="mod-header">
+    <div class="mod-label">Module 04 — Nurture System</div>
+    <h2 class="mod-title">Staying Top of Mind<br>Without Being Annoying</h2>
+    <p class="mod-intro">After the welcome sequence, most realtors go quiet. That's when you lose them. This bi-weekly nurture system keeps you relevant, trusted, and first-to-mind when they're ready to move.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-clay">📅</div>
+      <div class="card-head-text"><h3>The Bi-Weekly Email Calendar</h3><p>Send every 2 weeks. Rotate these 4 types.</p></div>
+    </div>
+    <div class="phase-strip">
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-clay">W1</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-clay">Week 1</div><h4>Market Update</h4><p>2–3 paragraphs on what's happening in your market. New developments, price movements, infrastructure news (e.g. Lekki-Epe expressway expansion, Abuja BRT extension). Makes you look like the expert. Easy to write — just report what you're seeing.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-gold">W3</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-gold">Week 3</div><h4>Featured Listing or Investment Opportunity</h4><p>One property, presented well. Include real photos (not stock), price, key details, and a clear "Get more info" CTA. Don't list 10 properties — feature one. Scarcity and focus drive action.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-sage">W5</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><div class="phase-tag tag-sage">Week 5</div><h4>Educational / Trust Email</h4><p>Teach something useful. "How to negotiate in a buyer's market." "What does off-plan really mean?" "5 red flags in a Lagos property listing." Positions you as an advisor, not just a salesperson.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-bark">W7</div></div>
+        <div class="phase-body"><div class="phase-tag tag-gold">Week 7</div><h4>Social Proof / Story Email</h4><p>Share a client story, a testimonial, or a "before and after" — what your client's situation looked like before working with you vs. after. Real stories convert better than any sales pitch.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-gold">✉️</div>
+      <div class="card-head-text"><h3>Subject Line Bank — Nurture Emails</h3><p>Copy any of these. Proven for Nigerian audiences.</p></div>
+    </div>
+    <div class="subject-bank">
+      <div class="subject-item"><span class="subject-text">🏘️ "What's actually happening in [Area] property market this month"</span><button class="copy-btn" onclick="copyText(this,`What's actually happening in [Area] property market this month`)">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">📍 "New: 4-bed duplex in [Estate Name] — here's what I think"</span><button class="copy-btn" onclick="copyText(this,`New: 4-bed duplex in [Estate Name] — here's what I think`)">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">💰 "Is now a good time to buy in Lagos? My honest answer"</span><button class="copy-btn" onclick="copyText(this,`Is now a good time to buy in Lagos? My honest answer`)">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">🔑 "The mistake most [City] buyers make (and how to avoid it)"</span><button class="copy-btn" onclick="copyText(this,`The mistake most [City] buyers make (and how to avoid it)`)">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">📈 "Why [Client Name] almost didn't buy — and why she's glad she did"</span><button class="copy-btn" onclick="copyText(this,`Why [Client Name] almost didn't buy — and why she's glad she did`)">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">🏗️ "Off-plan in Ibeju-Lekki: smart move or unnecessary risk?"</span><button class="copy-btn" onclick="copyText(this,`Off-plan in Ibeju-Lekki: smart move or unnecessary risk?`)">Copy</button></div>
+      <div class="subject-item"><span class="subject-text">📩 "Quick question for you, [First Name]"</span><button class="copy-btn" onclick="copyText(this,`Quick question for you, [First Name]`)">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">📱</span>
+    <p><strong>Nigeria Mobile Rule:</strong> Over 85% of your subscribers read email on mobile. Keep paragraphs to 2–3 sentences max. Use short sentences. Leave white space. Your email should feel like a conversation, not a PDF report.</p>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn nb-prev" onclick="goTo(2)">← Welcome Sequence</button>
+    <span class="nav-progress">4 of 6</span>
+    <button class="nav-btn nb-next" onclick="goTo(4)">Closing Emails →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  MODULE 5 — CLOSING EMAILS
+══════════════════════════════ -->
+<div class="module" id="mod-4">
+  <div class="mod-header">
+    <div class="mod-label">Module 05 — Closing Emails</div>
+    <h2 class="mod-title">When They're Ready,<br>You're Ready.</h2>
+    <p class="mod-intro">These emails are sent to hot leads — people who've replied, clicked multiple times, or asked for more information. This is where you move from nurture to a real conversation.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-clay">🔥</div>
+      <div class="card-head-text"><h3>How to Identify a Hot Lead</h3><p>These signals tell you someone is ready</p></div>
+    </div>
+    <ul class="checklist" id="hot-list">
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text">They replied to any email in your sequence — even just "interesting"</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text">They clicked a property link or listing more than once</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text">They opened 4 or more of your emails (check in your email tool)</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text">They asked a specific question about price, location, or process</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text">They clicked a "Book a call" or "Get more info" link</span></li>
+    </ul>
+  </div>
+
+  <!-- CLOSING EMAIL 1 -->
+  <div class="tag-pill">Closing Email 1 — The Direct Ask</div>
+  <div class="email-preview">
+    <div class="email-chrome"><span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-label">Closing Email — Hot Lead</span></div>
+    <div class="email-fields">
+      <div class="email-field"><span class="ef-label">Subject:</span><span class="ef-val">Can we talk this week, [First Name]?</span></div>
+      <div class="email-field"><span class="ef-label">Trigger:</span><span class="ef-val">Send after lead replies or shows 2+ engagement signals</span></div>
+    </div>
+    <div class="email-body">
+      <div class="email-subject">Can we talk this week, [First Name]?</div>
+      <div class="email-text">
+        <p>Hi [First Name],</p>
+        <p>I noticed you've been engaging with my emails — thank you for that. It tells me you're paying attention to the market, which is smart.</p>
+        <p>I wanted to reach out directly and offer you a free 20-minute call. No presentation, no pitch — just me asking the right questions to understand what you're looking for, and giving you honest answers about what's realistic in the current market.</p>
+        <div class="highlight">I only take on clients I'm confident I can help. If I can't help you specifically, I'll tell you that directly and point you in the right direction.</div>
+        <p>Are you free for a call this week? Reply with a time that works — or just WhatsApp me at [number] and we'll sort it quickly.</p>
+        <p>[Your Name]</p>
+        <span class="cta-pill">Reply to Book a Free Call</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLOSING EMAIL 2 -->
+  <div class="tag-pill">Closing Email 2 — The Urgency Email (Ethical)</div>
+  <button class="script-toggle" onclick="toggleScript(this)">
+    📧 "This one won't last" — Listing urgency email <span class="toggle-icon">▼</span>
+  </button>
+  <div class="script-content">
+    <div class="email-field" style="margin-bottom:10px"><span class="ef-label">Subject:</span><span class="ef-val">Heads up — [Property] has had 3 viewing requests this week</span></div>
+    <div class="email-text">
+      <p>Hi [First Name],</p>
+      <p>I wanted to give you a heads-up because you've shown interest in [area/property type].</p>
+      <p>The [property description] I mentioned in my last email has had 3 viewing requests this week. In my experience, when that happens, it usually moves within 2–3 weeks.</p>
+      <p>I'm not saying this to pressure you. I'm saying it because I'd rather you hear it from me now than call me in a month and ask why I didn't say anything.</p>
+      <p>If you want to view it — or just ask me honestly whether it's worth your time — reply here or WhatsApp me at [number]. I'll tell you straight.</p>
+      <p>[Your Name]</p>
+    </div>
+  </div>
+
+  <!-- CLOSING EMAIL 3 -->
+  <div class="tag-pill">Closing Email 3 — The Re-engagement (Cold Lead)</div>
+  <button class="script-toggle" onclick="toggleScript(this)">
+    📧 "Are you still in the market?" — 90-day re-engagement <span class="toggle-icon">▼</span>
+  </button>
+  <div class="script-content">
+    <div class="email-field" style="margin-bottom:10px"><span class="ef-label">Subject:</span><span class="ef-val">Still thinking about [City] property, [First Name]?</span></div>
+    <div class="email-text">
+      <p>Hi [First Name],</p>
+      <p>It's been a little while since we connected, and I know life gets busy.</p>
+      <p>I'm not going to fill this email with a long pitch. I just wanted to check in and ask: are you still thinking about buying or investing in [City] property?</p>
+      <p>The market has shifted a bit since we last spoke — [one genuine market update sentence relevant to their area]. It might change what's possible for your budget.</p>
+      <p>If you're still in the market, reply and let me know — I'll send you an updated shortlist based on what I know you're looking for.</p>
+      <p>If your plans have changed, no problem at all — just reply "not now" and I'll move you to a lower-frequency update list so I'm not clogging your inbox.</p>
+      <p>Either way, I appreciate you being here.</p>
+      <p>[Your Name]</p>
+    </div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn nb-prev" onclick="goTo(3)">← Nurture System</button>
+    <span class="nav-progress">5 of 6</span>
+    <button class="nav-btn nb-next" onclick="goTo(5)">Metrics & Rhythm →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+  MODULE 6 — METRICS
+══════════════════════════════ -->
+<div class="module" id="mod-5">
+  <div class="mod-header">
+    <div class="mod-label">Module 06 — Metrics & Rhythm</div>
+    <h2 class="mod-title">Numbers That Tell You<br>What to Fix.</h2>
+    <p class="mod-intro">You don't need to obsess over analytics. But 4 numbers, checked once a month, will tell you everything you need to know about whether your email system is working.</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box"><div class="stat-n">35%+</div><div class="stat-l">Target open rate (Nigeria average is 28%)</div></div>
+    <div class="stat-box"><div class="stat-n">4%+</div><div class="stat-l">Target click rate on featured listings</div></div>
+    <div class="stat-box"><div class="stat-n">&lt;1%</div><div class="stat-l">Acceptable unsubscribe rate per email</div></div>
+    <div class="stat-box"><div class="stat-n">2×/mo</div><div class="stat-l">Minimum send frequency to stay relevant</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-clay">📊</div>
+      <div class="card-head-text"><h3>What to Do With Your Numbers</h3><p>Monthly 15-minute review checklist</p></div>
+    </div>
+    <ul class="checklist" id="metrics-list">
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>Open rate below 25%</strong> — Your subject lines need work. Test one of the templates in Module 4. Also check: are you sending at the wrong time? Best times in Nigeria: Tuesday–Thursday, 8–10am or 7–9pm.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>Click rate below 2%</strong> — Your email body isn't creating curiosity or urgency. Add one specific CTA per email, not three. Give them one next step.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>Unsubscribes above 2%</strong> — You're either sending too frequently, content isn't relevant, or you added people without their permission. Review your list source and reduce frequency temporarily.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>No replies at all</strong> — You're broadcasting, not conversing. Add a genuine question to every email. "Reply and let me know" creates real engagement when you mean it.</span></li>
+      <li class="cl-item" onclick="toggleCheck(this)"><span class="cl-box"></span><span class="cl-text"><strong>List not growing</strong> — Go back to Module 2. Are you actively collecting emails at viewings? Is your lead magnet linked on Instagram? Is your WhatsApp broadcast bridge in place?</span></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="card-icon ci-gold">🗓️</div>
+      <div class="card-head-text"><h3>Your Weekly Email Rhythm</h3><p>Sustainable. Consistent. Effective.</p></div>
+    </div>
+    <div class="phase-strip">
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-clay">Mon</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><h4>Review last email's stats</h4><p>5 minutes. Check open rate, click rate, any replies. Note what worked. Move any responders to your hot lead tag in the CRM.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-gold">Wed</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><h4>Write next email (if sending this week)</h4><p>30 minutes max. Use the template structure: hook opener, body value, one CTA. Don't overthink it — your market knowledge is the value, not your writing.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-sage">Thu</div><div class="phase-connector"></div></div>
+        <div class="phase-body"><h4>Send day (bi-weekly)</h4><p>Thursday morning between 8–10am is the highest open-rate window for Nigerian professional audiences. Schedule the night before.</p></div>
+      </div>
+      <div class="phase">
+        <div class="phase-line"><div class="phase-dot pd-bark">Fri</div></div>
+        <div class="phase-body"><h4>Follow up on replies personally</h4><p>Any reply to your email is a warm lead. Respond within the day. A personal WhatsApp follow-up to email responders converts at 3–4× the rate of a cold outreach.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip">
+    <span class="tip-icon">🎯</span>
+    <p><strong>The 90-Day Promise:</strong> If you follow this framework for 90 days — bi-weekly emails, proper welcome sequence, and active list building — you will have a warmer pipeline than 90% of realtors in your city. The system compounds. Every email makes the next one easier to send and more likely to convert.</p>
+  </div>
+
+  <div class="card" style="background:var(--bark);border-color:var(--bark)">
+    <div class="card-head">
+      <div class="card-icon" style="background:rgba(255,255,255,.1);font-size:1.4rem">🚀</div>
+      <div class="card-head-text">
+        <h3 style="color:var(--cream)">Ready to Go Deeper?</h3>
+        <p style="color:var(--sand)">The Deploy and Retainer tiers include done-for-you setup</p>
+      </div>
+    </div>
+    <p style="color:var(--sand);font-size:.9rem">This framework gives you the strategy. If you'd like us to build the sequences, write the emails, set up the automation, and manage the first 30 days for you — that's what the Deploy tier is for. Email <strong style="color:var(--clay-l)">ops@deploymims.com</strong> with the subject line "Deploy — Email Setup" and we'll get started.</p>
+  </div>
+
+  <div class="nav-bar">
+    <button class="nav-btn nb-prev" onclick="goTo(4)">← Closing Emails</button>
+    <span class="nav-progress">6 of 6</span>
+    <button class="nav-btn nb-next" disabled style="opacity:.3">Complete ✓</button>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <p>© 2025 <span>DeployMiMS</span> · Email Marketing Framework — Nigeria Realtors Edition · <span>ops@deploymims.com</span></p>
+</footer>
+
+<script>
+let current = 0;
+const steps = document.querySelectorAll('.prog-step');
+const modules = document.querySelectorAll('.module');
+
+function goTo(n) {
+  steps[current].classList.remove('active');
+  steps[current].classList.add('done');
+  modules[current].classList.remove('active');
+  current = n;
+  steps[current].classList.remove('done');
+  steps[current].classList.add('active');
+  modules[current].classList.add('active');
+  window.scrollTo({top: document.querySelector('.progress-bar').offsetTop - 10, behavior:'smooth'});
+}
+
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const box = el.querySelector('.cl-box');
+  box.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+function toggleScript(btn) {
+  const content = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  content.classList.toggle('open');
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    btn.textContent = 'Copy';
+  });
+}
+</script>
+</body>
+</html>
